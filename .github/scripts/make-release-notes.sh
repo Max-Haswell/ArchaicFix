@@ -57,5 +57,5 @@ NOTES_FILE="$(dirname "$0")/../release-notes/${TAG}.md"
   echo
   echo "1. Скачайте файл \`${JAR}\` из раздела Assets этого релиза."
   echo "2. Поместите его в папку \`mods\` вашего клиента Minecraft 1.7.10."
-  echo "3. Установите обязательные зависимости: [GTNHMixins](https://github.com/GTNewHorizons/GTNHMixins) >= 2.0.0 и [UniMixins](https://github.com/LegacyModdingMC/UniMixins) >= 0.1.16."
+  echo "3. Установите обязательные зависимости: [GTNHMixins](https://github.com/GTNewHorizons/GTNHMixins) >= 2.0.0 и [UniMixins](https://github.com/Max-Haswell/UniMixins) >= 0.3.2."
 } > "$OUT"
