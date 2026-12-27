@@ -69,6 +69,8 @@ public enum Mixin implements IMixins {
     SPLASH_SCREEN(new ArchaicBuilder()
             .setPhase(Phase.EARLY)
             .setApplyIf(() -> ArchaicConfig.modifySplashScreen)
+            // Angelica overwrites the same SplashProgress methods (drawMemoryBar, getMemoryString, bytesToMb).
+            .addExcludedMod(TargetedMod.ANGELICA)
             .addClientMixins("core.MixinSplashProgress", "core.AccessorSplashProgress")),
     RECIPE_CACHING(new ArchaicBuilder()
             .setPhase(Phase.EARLY)

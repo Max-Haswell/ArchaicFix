@@ -10,6 +10,7 @@ public enum TargetedMod implements ITargetMod {
 
     ADVENT_OF_ASCENSION("nevermine"),
     AE2("appliedenergistics2"),
+    ANGELICA("com.gtnewhorizons.angelica.loading.AngelicaTweaker", null),
     ARS_MAGICA_2("arsmagica2"),
     BOTANIA("Botania"),
     CHICKENCHUNKS("ChickenChunks"),
