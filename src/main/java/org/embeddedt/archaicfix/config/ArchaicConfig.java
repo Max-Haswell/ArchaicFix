@@ -93,9 +93,6 @@ public class ArchaicConfig {
     @Config.DefaultBoolean(false)
     public static boolean preventEntitySuffocationWorldgen;
 
-    @Config.Comment("Show block registry name and meta value in F3, similar to 1.8+.")
-    @Config.DefaultBoolean(false)
-    public static boolean showBlockDebugInfo;
 
     @Config.Comment("Prevent entities outside a certain distance from being ticked. This does not affect tile entities, and is essentially another view distance slider.")
     @Config.DefaultBoolean(false)
@@ -137,9 +134,6 @@ public class ArchaicConfig {
     @Config.DefaultBoolean(true)
     public static boolean fixSkinMemoryLeak;
 
-    @Config.Comment("Show memory usage during game load.")
-    @Config.DefaultBoolean(true)
-    public static boolean showSplashMemoryBar;
 
     @Config.Comment("Replace tall grass texture with modern version.")
     @Config.DefaultBoolean(false)

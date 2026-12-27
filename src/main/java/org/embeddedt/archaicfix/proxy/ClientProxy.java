@@ -7,7 +7,6 @@ import cpw.mods.fml.common.gameevent.TickEvent;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiMainMenu;
 import net.minecraft.server.integrated.IntegratedServer;
-import net.minecraftforge.client.event.EntityViewRenderEvent;
 import net.minecraftforge.client.event.GuiOpenEvent;
 import net.minecraftforge.client.event.sound.SoundLoadEvent;
 import net.minecraftforge.common.MinecraftForge;
@@ -65,14 +64,4 @@ public class ClientProxy extends CommonProxy {
         }
     }
 
-    /* coerce NaN fog values back to 0 (https://bugs.mojang.com/browse/MC-10480) */
-    @SubscribeEvent(priority = EventPriority.LOWEST)
-    public void onFogColor(EntityViewRenderEvent.FogColors event) {
-        if(Float.isNaN(event.red))
-            event.red = 0f;
-        if(Float.isNaN(event.green))
-            event.green = 0f;
-        if(Float.isNaN(event.blue))
-            event.blue = 0f;
-    }
 }
