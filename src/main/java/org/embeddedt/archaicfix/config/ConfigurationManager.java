@@ -91,7 +91,7 @@ public class ConfigurationManager {
                                .orElse(field.getName());
             val langKey = Optional.ofNullable(field.getAnnotation(Config.LangKey.class))
                                   .map(Config.LangKey::value)
-                                  .orElse(name);
+                                  .orElse("archaicfix.config." + name);
             val fieldClass = field.getType();
             var boxed = false;
             if ((boxed = fieldClass.equals(Boolean.class)) || fieldClass.equals(boolean.class)) {
