@@ -18,14 +18,10 @@ import org.embeddedt.archaicfix.lighting.api.IChunkLighting;
 import org.embeddedt.archaicfix.lighting.api.ILightingEngine;
 import org.embeddedt.archaicfix.lighting.collections.PooledLongQueue;
 
-import java.util.Set;
-import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.locks.ReentrantLock;
 
 public class LightingEngine implements ILightingEngine {
     private static final boolean ENABLE_ILLEGAL_THREAD_ACCESS_WARNINGS = true;
-    /** Threads that already triggered the wrong-thread warning. Each thread is reported only once to avoid log spam. */
-    private static final Set<String> WRONG_THREAD_WARNED = ConcurrentHashMap.newKeySet();
     private static final int MAX_SCHEDULED_COUNT = 1 << 22;
 
     private static final int MAX_LIGHT = 15;
@@ -211,7 +207,7 @@ public class LightingEngine implements ILightingEngine {
             if (ENABLE_ILLEGAL_THREAD_ACCESS_WARNINGS) {
                 Thread current = Thread.currentThread();
 
-                if (current != this.ownedThread && WRONG_THREAD_WARNED.add(current.getName())) {
+                if (current != this.ownedThread) {
                     IllegalAccessException e = new IllegalAccessException(String.format("World is owned by '%s' (ID: %s)," +
                                     " but was accessed from thread '%s' (ID: %s)",
                             this.ownedThread.getName(), this.ownedThread.getId(), current.getName(), current.getId()));
@@ -569,9 +565,6 @@ public class LightingEngine implements ILightingEngine {
     }
 
     private int getCursorCachedLight(final EnumSkyBlock lightType) {
-        // The chunk can be missing (e.g. right after a dimension change); there is no cached light to read then.
-        if (this.curChunk == null)
-            return 0;
         return ((IChunkLighting) this.curChunk).getCachedLightFor(lightType, this.curPos.getX(), this.curPos.getY(), this.curPos.getZ());
     }
 
