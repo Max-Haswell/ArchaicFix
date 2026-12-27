@@ -53,7 +53,7 @@ public class MappingsHandler {
             try {
                 item.getSubItems(item, item.getCreativeTab(), allStacks);
             } catch (Exception e) {
-                e.printStackTrace();
+                ArchaicLogger.LOGGER.error("Failed to get sub-items for " + item, e);
             }
         }
         allStacks.removeIf(stack -> stack == null || stack.getItem() == null);

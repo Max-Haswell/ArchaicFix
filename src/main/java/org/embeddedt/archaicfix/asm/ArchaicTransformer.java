@@ -8,7 +8,6 @@ import java.util.*;
 public class ArchaicTransformer implements IClassTransformer {
 
     private static final List<IClassTransformer> transformers = Arrays.asList(
-            //new ThreadedBlockTransformer(),
             new VampirismTransformer()
     );
 

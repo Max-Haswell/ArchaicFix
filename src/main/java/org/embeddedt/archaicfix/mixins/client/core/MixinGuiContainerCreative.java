@@ -111,7 +111,7 @@ public abstract class MixinGuiContainerCreative extends InventoryEffectRenderer 
                                             .collect(Collectors.toList())
                             ).get();
                         } catch (ExecutionException | InterruptedException e) {
-                            e.printStackTrace();
+                            ArchaicLogger.LOGGER.error("Failed to build filtered creative item list", e);
                             filteredItems = ImmutableList.of();
                         }
                     } else

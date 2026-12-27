@@ -216,7 +216,7 @@ public class ConfigurationManager {
                      InvocationTargetException |
                      NoSuchFieldException |
                      ConfigException e) {
-                e.printStackTrace();
+                LOGGER.error("Failed to process/save config element", e);
             }
         })).collect(Collectors.toList());
     }
@@ -261,7 +261,7 @@ public class ConfigurationManager {
                                                "Failed to get config category for class " + configClass.getName()));
                 processConfigInternal(configClass, category, config);
             } catch (Exception e) {
-                e.printStackTrace();
+                LOGGER.error("Failed to process config class " + configClass.getName(), e);
             }
         });
     }

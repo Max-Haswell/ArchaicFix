@@ -21,8 +21,7 @@ public class VampirismTransformer implements IClassTransformer {
             Set<String> transformerExceptions = ReflectionHelper.getPrivateValue(LaunchClassLoader.class, Launch.classLoader, "transformerExceptions");
             transformerExceptions.remove("de.teamlapen.vampirism");
         } catch(Exception e) {
-            LOGGER.error("Failed to remove Vampirism from transformer exceptions.");
-            e.printStackTrace();
+            LOGGER.error("Failed to remove Vampirism from transformer exceptions.", e);
         }
     }
 
@@ -47,7 +46,7 @@ public class VampirismTransformer implements IClassTransformer {
                 cn.accept(cw);
                 return cw.toByteArray();
             } catch(Exception e) {
-                e.printStackTrace();
+                LOGGER.error("Failed to transform Vampirism BlockList", e);
             }
         }
 

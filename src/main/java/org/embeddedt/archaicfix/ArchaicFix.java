@@ -163,6 +163,9 @@ public class ArchaicFix
 
     @NetworkCheckHandler
     public boolean doVersionCheck(Map<String, String> mods, Side side) {
+        // Intentionally permissive: a version mismatch between a modded and an unmodded
+        // client/server (or differing build metadata) should not abort the connection.
+        // The strict check is disabled to avoid false rejections; kept here for reference:
         /*
         if (mods.containsKey(MODID)) {
             String otherVersion = mods.get(MODID);
