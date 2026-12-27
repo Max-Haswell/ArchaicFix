@@ -70,7 +70,8 @@ public class MappingsHandler {
         allStacks.parallelStream().forEach(stack -> {
             try {
                 GuiResearchRecipe.putToCache(GenerateItemHash.generateItemHash(stack.getItem(), stack.getItemDamage()), stack.copy());
-            } catch(Exception ignored) {
+            } catch(Exception e) {
+                ArchaicLogger.LOGGER.debug("Failed to generate item hash for " + stack, e);
             }
         });
         ArchaicLogger.LOGGER.info("Successfully generated item hashes - " + GuiResearchRecipe.cache.size() + " cache entries");
