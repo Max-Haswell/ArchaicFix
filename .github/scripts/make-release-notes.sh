@@ -15,6 +15,10 @@ if [ -n "$PREV" ]; then
   RANGE="${PREV}..HEAD"
 else
   # First release: changes are the commits that are not in the default branch yet.
+  # Tag-triggered checkouts don't fetch branches, so fetch the default branch explicitly.
+  if ! git rev-parse -q --verify "refs/remotes/origin/${DEFAULT_BRANCH}" >/dev/null; then
+    git fetch --no-tags -q origin "${DEFAULT_BRANCH}:refs/remotes/origin/${DEFAULT_BRANCH}" || true
+  fi
   RANGE="origin/${DEFAULT_BRANCH}..HEAD"
 fi
 
