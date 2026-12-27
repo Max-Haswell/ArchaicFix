@@ -63,7 +63,9 @@ public final class LeftClickEventHandler {
         List<Entity> list = world.getEntitiesWithinAABBExcludingEntity(entityIn, searchBB, new IEntitySelector() {
             @Override
             public boolean isEntityApplicable(Entity p_82704_1_) {
-                return p_82704_1_ != null && p_82704_1_.canBeCollidedWith();
+                // The mount the player is riding (e.g. a horse) must not catch the hit meant for the block.
+                return p_82704_1_ != null && p_82704_1_.canBeCollidedWith()
+                        && p_82704_1_ != entityIn.ridingEntity && p_82704_1_ != entityIn.riddenByEntity;
             }
         });
 
