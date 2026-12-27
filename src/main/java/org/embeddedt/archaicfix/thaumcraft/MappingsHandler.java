@@ -73,7 +73,7 @@ public class MappingsHandler {
         ArchaicLogger.LOGGER.info("Collected list of object tags - " + GuiResearchRecipe.cache.size() + " cache entries");
         // Hashes are computed in parallel, but the shared cache is written from this thread only:
         // the cache is not guaranteed to be thread-safe.
-        List<Map.Entry<Integer, ItemStack>> hashed = allStacks.parallelStream().map(stack -> {
+        List<Map.Entry<Integer, ItemStack>> hashed = allStacks.parallelStream().<Map.Entry<Integer, ItemStack>>map(stack -> {
             try {
                 return new AbstractMap.SimpleEntry<Integer, ItemStack>(GenerateItemHash.generateItemHash(stack.getItem(), stack.getItemDamage()), stack.copy());
             } catch(Exception e) {
