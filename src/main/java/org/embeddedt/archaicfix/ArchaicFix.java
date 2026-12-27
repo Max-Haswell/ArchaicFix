@@ -11,6 +11,7 @@ import cpw.mods.fml.common.network.NetworkCheckHandler;
 import cpw.mods.fml.common.network.NetworkRegistry;
 import cpw.mods.fml.common.network.simpleimpl.SimpleNetworkWrapper;
 import cpw.mods.fml.relauncher.Side;
+import net.minecraft.init.Blocks;
 import net.minecraft.entity.Entity;
 import net.minecraft.item.crafting.CraftingManager;
 import net.minecraft.item.crafting.IRecipe;
@@ -77,6 +78,13 @@ public class ArchaicFix
         MinecraftForge.EVENT_BUS.register(helper);
         FMLCommonHandler.instance().bus().register(helper);
         proxy.preinit();
+        if (ArchaicConfig.disableRepeaterLight) {
+            Blocks.powered_repeater.setLightLevel(0.0F);
+            Blocks.unpowered_repeater.setLightLevel(0.0F);
+        }
+        if (ArchaicConfig.clearChatWithF3D && FMLCommonHandler.instance().getSide() == Side.CLIENT) {
+            FMLCommonHandler.instance().bus().register(new ChatClearHandler());
+        }
         NEI_INSTALLED = Loader.isModLoaded("NotEnoughItems");
         //SoundSystemConfig.setNumberNormalChannels(1073741824);
         //SoundSystemConfig.setNumberStreamingChannels(1073741823);

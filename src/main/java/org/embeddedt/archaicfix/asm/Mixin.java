@@ -54,7 +54,6 @@ public enum Mixin implements IMixins {
                     "core.MixinEntityRenderer",
                     "core.MixinGuiBeaconButton",
                     "core.MixinGuiButton",
-                    "core.MixinGuiContainerCreative",
                     "core.MixinIntegratedServer",
                     "core.MixinChunkProviderClient",
                     "core.MixinMinecraft",
@@ -62,9 +61,15 @@ public enum Mixin implements IMixins {
                     "core.MixinGuiCreateWorld",
                     "core.MixinGuiIngameForge",
                     "core.MixinFMLClientHandler",
-                    "core.MixinSplashProgress",
-                    "core.AccessorSplashProgress",
                     "core.MixinTimer")),
+    CREATIVE_SEARCH(new ArchaicBuilder()
+            .setPhase(Phase.EARLY)
+            .setApplyIf(() -> ArchaicConfig.asyncCreativeSearch)
+            .addClientMixins("core.MixinGuiContainerCreative")),
+    SPLASH_SCREEN(new ArchaicBuilder()
+            .setPhase(Phase.EARLY)
+            .setApplyIf(() -> ArchaicConfig.modifySplashScreen)
+            .addClientMixins("core.MixinSplashProgress", "core.AccessorSplashProgress")),
     RECIPE_CACHING(new ArchaicBuilder()
             .setPhase(Phase.EARLY)
             .setApplyIf(() -> ArchaicConfig.cacheRecipes)
@@ -249,7 +254,8 @@ public enum Mixin implements IMixins {
     aoa_MixinProjectileEntities(new ArchaicBuilder()
             .addClientMixins("aoa.MixinProjectileEntities")
             .setPhase(Phase.LATE)
-            .addRequiredMod(TargetedMod.ADVENT_OF_ASCENSION)),
+            .addRequiredMod(TargetedMod.ADVENT_OF_ASCENSION)
+            .setApplyIf(() -> !ArchaicConfig.disableAdventOfAscensionMixins)),
     am2_MixinPlayerTracker(new ArchaicBuilder()
             .addCommonMixins("am2.MixinPlayerTracker")
             .setPhase(Phase.LATE)

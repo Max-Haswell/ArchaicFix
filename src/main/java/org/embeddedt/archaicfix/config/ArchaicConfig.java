@@ -82,7 +82,7 @@ public class ArchaicConfig {
     public static boolean clearLaunchLoaderCache;
 
     @Config.Comment("Only show GT6 tooltip data when Shift is pressed.")
-    @Config.DefaultBoolean(true)
+    @Config.DefaultBoolean(false)
     public static boolean hideGT6TooltipDataBehindKey;
 
     @Config.Comment("Fix the 'TickNextTick list out of synch' error.")
@@ -184,4 +184,20 @@ public class ArchaicConfig {
     @Config.Comment("Reduce RAM usage of the ASMDataTable by pooling some of the Strings")
     @Config.DefaultBoolean(true)
     public static boolean canonicalizeASMDataTable;
+
+    @Config.Comment("Do not apply any Advent of Ascension (nevermine) mixins, even when the mod is loaded. Use this if a version of AoA does not match the mixins and floods the log.")
+    @Config.DefaultBoolean(false)
+    public static boolean disableAdventOfAscensionMixins;
+
+    @Config.Comment("Clear the chat window when F3+D is pressed, like modern versions do.")
+    @Config.DefaultBoolean(true)
+    public static boolean clearChatWithF3D;
+
+    @Config.Comment("Remove the light emitted by powered redstone repeaters. This avoids relighting the surrounding chunks every time a repeater switches.")
+    @Config.DefaultBoolean(false)
+    public static boolean disableRepeaterLight;
+
+    @Config.Comment("Let ArchaicFix draw on the loading splash screen. Disable this if another mod modifies the splash screen and they conflict.")
+    @Config.DefaultBoolean(true)
+    public static boolean modifySplashScreen;
 }
