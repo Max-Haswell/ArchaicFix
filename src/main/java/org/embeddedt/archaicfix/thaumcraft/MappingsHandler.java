@@ -10,9 +10,13 @@ import org.embeddedt.archaicfix.ArchaicLogger;
 import thaumcraft.api.ThaumcraftApi;
 import thaumcraft.client.gui.GuiResearchRecipe;
 
+import java.util.AbstractMap;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Map;
+import java.util.Objects;
+import java.util.stream.Collectors;
 
 public class MappingsHandler {
     public static HashMultimap<String, List<?>> fastMap = null;
@@ -67,13 +71,19 @@ public class MappingsHandler {
         }
         fastMap = theMultimap;
         ArchaicLogger.LOGGER.info("Collected list of object tags - " + GuiResearchRecipe.cache.size() + " cache entries");
-        allStacks.parallelStream().forEach(stack -> {
+        // Hashes are computed in parallel, but the shared cache is written from this thread only:
+        // the cache is not guaranteed to be thread-safe.
+        List<Map.Entry<Integer, ItemStack>> hashed = allStacks.parallelStream().map(stack -> {
             try {
-                GuiResearchRecipe.putToCache(GenerateItemHash.generateItemHash(stack.getItem(), stack.getItemDamage()), stack.copy());
+                return new AbstractMap.SimpleEntry<Integer, ItemStack>(GenerateItemHash.generateItemHash(stack.getItem(), stack.getItemDamage()), stack.copy());
             } catch(Exception e) {
                 ArchaicLogger.LOGGER.debug("Failed to generate item hash for " + stack, e);
+                return null;
             }
-        });
+        }).filter(Objects::nonNull).collect(Collectors.toList());
+        for(Map.Entry<Integer, ItemStack> entry : hashed) {
+            GuiResearchRecipe.putToCache(entry.getKey(), entry.getValue());
+        }
         ArchaicLogger.LOGGER.info("Successfully generated item hashes - " + GuiResearchRecipe.cache.size() + " cache entries");
         fastMap = null;
         if(GuiResearchRecipe.cache.size() == 0)

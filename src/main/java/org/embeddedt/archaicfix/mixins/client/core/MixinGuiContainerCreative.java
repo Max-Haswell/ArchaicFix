@@ -172,7 +172,11 @@ public abstract class MixinGuiContainerCreative extends InventoryEffectRenderer 
         for(Enchantment enchantment : Enchantment.enchantmentsList) {
             if (enchantment != null && enchantment.type != null)
             {
-                Items.enchanted_book.func_92113_a(enchantment, items);
+                try {
+                    Items.enchanted_book.func_92113_a(enchantment, items);
+                } catch(Exception e) {
+                    ArchaicLogger.LOGGER.error("Enchantment " + enchantment + " threw an error while populating the creative item list!", e);
+                }
             }
         }
         initialCreativeItems = items;

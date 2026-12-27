@@ -16,10 +16,10 @@ public class RecipeCacheLoader extends CacheLoader<Set<Item>, IRecipe[]> {
     private static final IRecipe[] NO_RECIPES = new IRecipe[0];
     @Override
     public IRecipe[] load(Set<Item> key) throws Exception {
-        List<IRecipe> recipes = CraftingManager.getInstance().getRecipeList();
         if (key.size() == 0) {
             return NO_RECIPES; /* no recipes that utilize no items */
         }
+        List<IRecipe> recipes = CraftingManager.getInstance().getRecipeList();
         return recipes.parallelStream()
                 .filter(recipe -> {
                     if (!(recipe instanceof IAcceleratedRecipe))

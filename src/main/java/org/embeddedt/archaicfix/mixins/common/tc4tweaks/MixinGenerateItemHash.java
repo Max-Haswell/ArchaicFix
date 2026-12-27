@@ -17,6 +17,9 @@ import java.util.concurrent.ConcurrentHashMap;
 public class MixinGenerateItemHash {
     @Redirect(method = "generateItemHash", at = @At(value = "INVOKE", target = "Ljava/util/concurrent/ConcurrentHashMap$KeySetView;iterator()Ljava/util/Iterator;"), remap = false)
     private static Iterator<List<?>> getIterator(ConcurrentHashMap.KeySetView<List<?>, ?> view, Item item, int meta) {
+        // fastMap is cleared once the item hashes are built; after that, fall back to the original key set.
+        if (MappingsHandler.fastMap == null)
+            return view.iterator();
         return Iterators.concat(MappingsHandler.fastMap.get(item.getUnlocalizedName()).iterator(), MappingsHandler.fastMap.get(Block.getBlockFromItem(item).getUnlocalizedName()).iterator());
     }
 
