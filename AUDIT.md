@@ -14,7 +14,7 @@
 | 6 | `mixins/common/mo/MixinMatterRegistrationHandler.java` | Поле `theMatterThread` записывается и читается из разных потоков без `volatile`. | `volatile`. | Исправлено в v5 |
 | 7 | `asm/Mixin.java`, `asm/TargetedMod.java`, `ArchaicFix.java` | Phosphor отключался для CubicChunks в `preinit`, уже после выбора миксинов, поэтому отключения не происходило. | Добавлен `TargetedMod.CUBIC_CHUNKS`, группы Phosphor исключают его через `addExcludedMod`. | Исправлено в v4 |
 | 8 | `thaumcraft/MappingsHandler.java` | Ошибки генерации хешей предметов проглатываются молча. | Запись в лог на уровне debug. | Исправлено в v4 |
-| 9 | `mixins/common/mekanism`/`tc4tweaks` и др. | Требование UniMixins в `mcmod.info`/`@Mod` было `>= 0.1.16`. | Повышено до `>= 0.3.2`. | Исправлено в v4 |
+| 9 | `mcmod.info`, `ArchaicFix.java` | Требование UniMixins в `mcmod.info`/`@Mod` было `>= 0.1.16`. | Повышено до `>= 0.3.2`. | Исправлено в v4 |
 
 ## Проверено и не признано ошибкой
 
