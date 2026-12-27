@@ -302,6 +302,11 @@ public class LightingEngine implements ILightingEngine {
             this.queueIt = this.queuedDarkenings[curLight].iterator();
 
             while (this.nextItem()) {
+                // The chunk may have unloaded since this position was queued; there is nothing to darken then.
+                if (this.curChunk == null) {
+                    continue;
+                }
+
                 if (this.getCursorCachedLight(lightType) >= curLight) //don't darken if we got brighter due to some other change
                 {
                     continue;

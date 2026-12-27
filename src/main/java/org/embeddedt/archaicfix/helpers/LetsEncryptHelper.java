@@ -31,9 +31,16 @@ public class LetsEncryptHelper {
 
         try (InputStream x1 = LetsEncryptHelper.class.getResourceAsStream("/letsencrypt/isrgrootx1.pem");
              InputStream x2 = LetsEncryptHelper.class.getResourceAsStream("/letsencrypt/isrg-root-x2.pem")) {
+            if (x1 == null || x2 == null) {
+                ArchaicLogger.LOGGER.error("[LetsEncryptHelper] Bundled Let's Encrypt root certificates are missing from the jar; not modifying the trust store.");
+                return;
+            }
+
             KeyStore merged = KeyStore.getInstance(KeyStore.getDefaultType());
             Path cacerts = Paths.get(System.getProperty("java.home"),"lib", "security", "cacerts");
-            merged.load(Files.newInputStream(cacerts), "changeit".toCharArray());
+            try (InputStream cacertsStream = Files.newInputStream(cacerts)) {
+                merged.load(cacertsStream, "changeit".toCharArray());
+            }
 
             CertificateFactory cf = CertificateFactory.getInstance("X.509");
 

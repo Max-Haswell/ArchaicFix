@@ -44,3 +44,20 @@
 Проверено и не признано ошибкой (второй проход): пустые `catch` в `ArchaicFix` (проверка наличия классов) и `MixinGuiContainerCreative` (отмена задачи) намеренные. Логика `RecipeCacheLoader` верна: рецепт подходит, только если все предметы ключа входят в его `potentialItems`.
 
 Не проверено: исходники Thaumcraft и tc4tweak в песочнице доступны только частично. Потокобезопасность `GuiResearchRecipe.cache` не подтверждена, поэтому фикс сделан по худшему случаю.
+
+## Третий проход аудита (v11)
+
+| # | Файл | Проблема | Исправление | Статус |
+|---|---|---|---|---|
+| 14 | `lighting/world/lighting/LightingEngine.java` | Цикл затемнения не проверял `curChunk == null`. Если чанк выгрузился после постановки позиции в очередь, `posToState(pos, null)` даёт NPE. Первый цикл и яркостной цикл эту проверку имеют. | Пропуск элемента при `curChunk == null`, как в первом цикле. | Исправлено в v11 |
+| 15 | `helpers/LetsEncryptHelper.java` | Поток `cacerts` через `Files.newInputStream` не закрывался. Утечка дескриптора при каждом запуске. | Закрытие через try-with-resources. | Исправлено в v11 |
+| 16 | `helpers/LetsEncryptHelper.java` | Если PEM-ресурс отсутствует в jar, `generateCertificate(null)` даёт NPE. Она не входит в перехватываемые `IOException` и `GeneralSecurityException`, и может сорвать запуск. | Проверка `null` с записью ошибки в лог и выходом без изменения trust store. | Исправлено в v11 |
+| 17 | `helpers/BuiltInResourcePack.java` | `File.listFiles` может вернуть `null` (ошибка ввода-вывода или каталог удалён после `isDirectory()`). Цикл упадёт с NPE. | Проверка `null`, возврат пустого набора доменов. | Исправлено в v11 |
+
+Проверено и не признано ошибкой (третий проход):
+- `PooledLongQueue`: структура корректна. `Pool` создаётся на каждый `LightingEngine`, а движок защищён проверкой потока, поэтому `ArrayDeque` в пуле не разделяется между потоками.
+- `LoadControllerHelper`: порядок инициализации статиков корректен, `get(0)` защищён `containsKey`.
+- `DragonAPIHelper`: отсутствие `version_dragonapi.properties` обработано через `is != null`. Файл не входит в мод, его предоставляет DragonAPI.
+- `MixinWorld`: серверные вызовы защищены `isRemote`.
+
+Остаётся на следующий проход (не разобрано построчно): `ConfigurationManager`, `IConfigElementProxy`, `MixinChunk` (395 строк), `LightingHooks`, `asm/Mixin.java`. Также кэш `entityOptimizationIgnoreSet` в `MixinWorld` читается из конфига один раз: изменение списка без перезапуска не применится (поведение, не ошибка).

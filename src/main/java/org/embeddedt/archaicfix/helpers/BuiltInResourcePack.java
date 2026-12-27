@@ -161,6 +161,9 @@ public abstract class BuiltInResourcePack extends AbstractResourcePack {
             File assetsDir = new File(this.resourcePackFile, getRootPath() + "assets/");
             if(assetsDir.isDirectory()) {
                 File[] files = assetsDir.listFiles((FileFilter)DirectoryFileFilter.DIRECTORY);
+                // listFiles returns null on I/O error or if the directory disappeared after the isDirectory check.
+                if(files == null)
+                    return domains;
                 for(File file : files) {
                     addNamespaceIfLowerCase(domains, file.getName());
                 }
