@@ -41,7 +41,8 @@ jobs:
       - name: Generate release notes
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: bash .github/scripts/make-release-notes.sh "$RELEASE_VERSION" "${{ github.event.repository.default_branch }}" "${{ github.repository }}" release-notes.md
+        # Baseline used only when there is no previous release tag: the upstream v0.8.2 this fork is based on.
+        run: bash .github/scripts/make-release-notes.sh "$RELEASE_VERSION" "v0.8.2" "${{ github.repository }}" release-notes.md
 
       - name: Release under current tag
         uses: "marvinpinto/action-automatic-releases@latest"

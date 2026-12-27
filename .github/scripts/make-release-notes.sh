@@ -1,19 +1,20 @@
 #!/usr/bin/env bash
 # Generates the GitHub release body (Markdown) for the current tag.
-# Usage: make-release-notes.sh <tag> <default-branch> <repo "owner/name"> <output file>
+# Usage: make-release-notes.sh <tag> <baseline-ref> <repo "owner/name"> <output file>
+# baseline-ref is used only when there is no previous release tag.
 # Requires GH_TOKEN for the GitHub API (falls back to local git history if unavailable).
 set -euo pipefail
 
 TAG="$1"
-DEFAULT_BRANCH="$2"
+BASELINE="$2"
 REPO="$3"
 OUT="$4"
 JAR="ArchaicFix-${TAG}.jar"
 
-# Changelog start: previous release tag if one exists, otherwise the default branch
-# (first release: everything on this branch that is not in the default branch yet).
+# Changelog start: previous release tag if one exists, otherwise the baseline ref
+
 PREV=$(git describe --tags --abbrev=0 --match 'v*' "${TAG}^" 2>/dev/null || true)
-BASE="${PREV:-$DEFAULT_BRANCH}"
+BASE="${PREV:-$BASELINE}"
 
 # Tab-separated "full-sha<TAB>subject" for non-merge commits in BASE...TAG.
 COMMITS=""
