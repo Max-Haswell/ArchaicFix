@@ -39,6 +39,8 @@ jobs:
           MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
 
       - name: Generate release notes
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: bash .github/scripts/make-release-notes.sh "$RELEASE_VERSION" "${{ github.event.repository.default_branch }}" "${{ github.repository }}" release-notes.md
 
       - name: Release under current tag
