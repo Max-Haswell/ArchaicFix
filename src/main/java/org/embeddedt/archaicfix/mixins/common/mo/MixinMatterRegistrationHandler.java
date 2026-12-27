@@ -12,7 +12,7 @@ import org.spongepowered.asm.mixin.Shadow;
 public abstract class MixinMatterRegistrationHandler {
     @Shadow(remap = false) @Final public String registryPath;
 
-    private Thread theMatterThread = null;
+    private volatile Thread theMatterThread = null;
 
     /**
      * @author embeddedt

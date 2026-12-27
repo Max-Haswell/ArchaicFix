@@ -34,6 +34,8 @@ public class CascadeDetectionHelper {
         try {
             return (Class<?>[])callingStackGetter.invokeExact();
         } catch(Throwable e) {
+            // invokeExact declares Throwable; treat any failure as "no information" but leave a trace.
+            ArchaicLogger.LOGGER.debug("Could not read the calling stack for cascade detection", e);
             return new Class[0];
         }
     }
