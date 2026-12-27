@@ -12,7 +12,6 @@ import net.minecraft.network.NetHandlerPlayServer;
 import net.minecraftforge.event.entity.living.LivingEvent;
 import net.minecraftforge.oredict.OreDictionary;
 import org.embeddedt.archaicfix.ducks.IAcceleratedRecipe;
-import org.embeddedt.archaicfix.helpers.OreDictIterator;
 import org.embeddedt.archaicfix.recipe.IFasterCraftingManager;
 
 import java.util.*;
@@ -44,7 +43,6 @@ public class FixHelper {
         recipesHoldingPotentialItems.clear();
         if(CraftingManager.getInstance() instanceof IFasterCraftingManager)
             ((IFasterCraftingManager)CraftingManager.getInstance()).clearRecipeCache();
-        OreDictIterator.clearCache(event.Name);
     }
 
     @SubscribeEvent
