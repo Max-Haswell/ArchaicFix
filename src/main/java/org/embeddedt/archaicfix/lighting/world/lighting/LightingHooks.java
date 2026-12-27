@@ -109,8 +109,12 @@ public class LightingHooks {
 
     public static int getFlagIndex(final EnumSkyBlock lightType, final int xOffset, final int zOffset, final AxisDirection axisDirection,
                                    final EnumBoundaryFacing boundaryFacing) {
-        return (lightType == EnumSkyBlock.Block ? 0 : 16) | ((xOffset + 1) << 2) | ((zOffset + 1) << 1) | (axisDirection.getOffset() + 1) | boundaryFacing
-                .ordinal();
+        // 5 bits: light type (1) | horizontal direction (2) | axis direction (1) | boundary facing (1).
+        // Every combination maps to a distinct index below FLAG_COUNT, so flags of different boundaries never share a slot.
+        // (A slot shared by two boundaries would let clearing one boundary's flags silently drop the other's relight checks.)
+        final int dirBits = (xOffset != 0 ? 2 : 0) | (xOffset + zOffset > 0 ? 1 : 0);
+        final int axisBit = axisDirection == AxisDirection.POSITIVE ? 1 : 0;
+        return (lightType == EnumSkyBlock.Block ? 0 : 16) | (dirBits << 2) | (axisBit << 1) | boundaryFacing.ordinal();
     }
 
     public static int getFlagIndex(final EnumSkyBlock lightType, final EnumFacing dir, final AxisDirection axisDirection,
