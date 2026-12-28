@@ -34,7 +34,15 @@ public class MixinModCandidate {
      */
     @Overwrite(remap = false)
     public void addClassEntry(String name) {
-        String className = name.substring(0, name.lastIndexOf('.'));
+        int dot = name.lastIndexOf('.');
+        if (dot < 0) {
+            return; // not a class file name; substring would throw
+        }
+        if (packageSet == null) {
+            // Normally set by the constructor redirect; guard against any path that skips it.
+            packageSet = new HashSet<>();
+        }
+        String className = name.substring(0, dot);
         this.foundClasses.add(className);
         className = className.replace('/','.');
         int pkgIdx = className.lastIndexOf('.');
@@ -51,6 +59,6 @@ public class MixinModCandidate {
      */
     @Overwrite(remap = false)
     public List<String> getContainedPackages() {
-        return new ArrayList<>(packageSet);
+        return packageSet == null ? new ArrayList<>() : new ArrayList<>(packageSet);
     }
 }

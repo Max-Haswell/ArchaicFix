@@ -87,3 +87,19 @@
 | 21 | `mixins/client/core/MixinMinecraft.java`, `checkServerStopped` | Пустой `catch (InterruptedException)` терял флаг прерывания. | `Thread.currentThread().interrupt()`. | Исправлено в v13 |
 
 Проверено и не признано ошибкой (пятый проход): поиск по `Multimap.get(...) == null` по всему коду дал одно совпадение, и это фильтр `removeIf`, а не проверка результата `get`. `FastObjectTag` в `MappingsHandler` берёт `list.get(0)` из списка, который формируется только непустым. Потоки `SoundDeviceThread` и `MixinGuiContainerCreative` корректно восстанавливают флаг прерывания.
+
+## Шестой проход аудита (v14)
+
+Проверены все 16 `@Overwrite` в 7 файлах (`MixinLongHashMap`, `MixinModCandidate`, `MixinChunk`, `MixinExtendedBlockStorage`, `MixinWorld_Lighting`, `MixinMatterRegistrationHandler`, `MixinBlockOre`).
+
+| # | Файл | Проблема | Исправление | Статус |
+|---|---|---|---|---|
+| 22 | `mixins/common/core/MixinModCandidate.java` | `packageSet` создаётся только в редиректе конструктора. Если путь создания его обойдёт, `addClassEntry` и `getContainedPackages` упадут с NPE. Кроме того, `name.substring(0, lastIndexOf('.'))` падает на имени без точки. | Ленивая инициализация `packageSet`, проверка `dot < 0` с возвратом, `getContainedPackages` возвращает пустой список при `null`. | Исправлено в v14 |
+
+Проверено и не признано ошибкой:
+- `MixinLongHashMap.getHashedKey`: хеш корректен, равенство ключей проверяется отдельно.
+- `MixinBlockOre.getLightValue`: метаданные блока всегда неотрицательны.
+- `MixinWorld_Lighting`: движок создаётся в конструкторе мира до первого обращения.
+
+Непроверено (нужны исходники Minecraft, которых нет в песочнице):
+- `MixinExtendedBlockStorage`: кэш `lightRefCount` сбрасывается во всех четырёх переопределённых сеттерах. Если какой-то код пишет в `NibbleArray.data` или в поле `blocklightArray`/`skylightArray` напрямую, минуя сеттеры, кэш `isEmpty()` может устареть. Это предположение, не подтверждённая ошибка.
