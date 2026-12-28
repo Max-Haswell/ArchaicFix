@@ -1,3 +1,9 @@
 plugins {
     id 'com.gtnewhorizons.gtnhconvention'
 }
+
+// Tags.VERSION (used by @Mod and dependency checks) is the numeric modVersion, because Forge cannot compare "v17".
+// Tags.DISPLAY_VERSION is the release name from `version` (e.g. "v17"), used for the splash screen label.
+minecraft {
+    injectedTags.put('DISPLAY_VERSION', project.version.toString())
+}

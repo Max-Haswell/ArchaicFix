@@ -40,7 +40,7 @@ public class MixinSplashProgress {
         glTranslatef(320 - Display.getWidth() / 2 + 4, 240 + Display.getHeight() / 2 - textHeight2, 0);
         glScalef(2, 2, 1);
         glEnable(GL_TEXTURE_2D);
-        fontRenderer.drawString("ArchaicFix " + Tags.VERSION, 0, 0, 0x000000);
+        fontRenderer.drawString("ArchaicFix " + Tags.DISPLAY_VERSION, 0, 0, 0x000000);
         glDisable(GL_TEXTURE_2D);
         glPopMatrix();
     }
