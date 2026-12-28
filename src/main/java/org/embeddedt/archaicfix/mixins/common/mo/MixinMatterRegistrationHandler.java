@@ -27,6 +27,8 @@ public abstract class MixinMatterRegistrationHandler {
         }
         RegisterItemsFromRecipes task = new RegisterItemsFromRecipes(this.registryPath);
         theMatterThread = new Thread(task);
+        // Daemon: a long recipe calculation must not keep the JVM alive after the game exits.
+        theMatterThread.setDaemon(true);
         theMatterThread.setPriority(Thread.MIN_PRIORITY);
         theMatterThread.setName("MO Recipe Calculation");
         theMatterThread.start();

@@ -77,3 +77,13 @@
 - `asm/Mixin.java`: `split`, `get(0)` и обращения к массивам не используются без проверки.
 
 Пройдены все основные файлы `src/main/java`. Vendored-код (`zone/rong/loliasm`, `ca/fxco/memoryleakfix`) по-прежнему вне аудита.
+
+## Пятый проход аудита (v13)
+
+| # | Файл | Проблема | Исправление | Статус |
+|---|---|---|---|---|
+| 19 | `helpers/CascadeDetectionHelper.java`, `findModContainer` | `ListMultimap.get` никогда не возвращает `null`: для пакета без владельца приходит пустой список. Проверка `containers != null` не срабатывала, и `containers.get(0)` бросал `IndexOutOfBoundsException`. Стек вызовов содержит классы из `java.*` и других пакетов без мода, поэтому путь частый. | Проверка `!containers.isEmpty()`. | Исправлено в v13 |
+| 20 | `mixins/common/mo/MixinMatterRegistrationHandler.java`, `runCalculationThread` | Поток расчёта рецептов Matter не был daemon: долгий расчёт мог не дать JVM завершиться при выходе из игры. | `setDaemon(true)`. | Исправлено в v13 |
+| 21 | `mixins/client/core/MixinMinecraft.java`, `checkServerStopped` | Пустой `catch (InterruptedException)` терял флаг прерывания. | `Thread.currentThread().interrupt()`. | Исправлено в v13 |
+
+Проверено и не признано ошибкой (пятый проход): поиск по `Multimap.get(...) == null` по всему коду дал одно совпадение, и это фильтр `removeIf`, а не проверка результата `get`. `FastObjectTag` в `MappingsHandler` берёт `list.get(0)` из списка, который формируется только непустым. Потоки `SoundDeviceThread` и `MixinGuiContainerCreative` корректно восстанавливают флаг прерывания.

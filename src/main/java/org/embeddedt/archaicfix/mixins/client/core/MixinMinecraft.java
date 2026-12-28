@@ -54,7 +54,7 @@ public abstract class MixinMinecraft {
         }
         catch (InterruptedException interruptedexception)
         {
-            ;
+            Thread.currentThread().interrupt();
         }
         if(this.theIntegratedServer.isServerStopped()) {
             loadWorld(null);

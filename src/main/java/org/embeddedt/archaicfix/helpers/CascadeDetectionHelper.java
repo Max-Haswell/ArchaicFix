@@ -51,7 +51,8 @@ public class CascadeDetectionHelper {
             }
             String pkg = clz.getName().substring(0, idx);
             List<ModContainer> containers = packageOwners.get(pkg);
-            if(containers != null) {
+            // ListMultimap.get never returns null; a package with no owner gives an empty list.
+            if(containers != null && !containers.isEmpty()) {
                 return containers.get(0);
             }
         }
