@@ -140,3 +140,19 @@
 | 26 | `MixinMinecraft.getFancyGrass`: наш `@Redirect` на поле `GameSettings.fancyGraphics` в `runGameLoop` всегда возвращает `true`. Angelica (`angelica$applyGrassQuality`, `@ModifyExpressionValue`) читает то же поле и подставляет значение из своего конфига. Конфликт в логе не появляется, но наш редирект дублирует её функцию. | Редирект вынесен в `MixinMinecraftFancyGrass`, группа `FANCY_GRASS` с `addExcludedMod(ANGELICA)`. Без Angelica поведение не меняется. | Исправлено в v21 |
 
 Проверено и не дубль: `runGameLoop` в `MixinMinecraft` (наши редиректы на `Display.isActive` и вызов GC) и остальные редиректы `runGameLoop` у Angelica бьют в другие инструкции (`glFlush`, `chunksUpdated`, `Thread.yield`, `Display.sync`).
+
+## Третий проход, записан в v22 (исправления уже в ветке)
+
+Эти пункты найдены в третьем проходе и исправлены в коде ветки до этой записи. Здесь они зафиксированы в журнале.
+
+| # | Место | Проблема | Решение | Статус |
+|---|---|---|---|---|
+| 27 | `lighting/world/lighting/LightingHooks.getFlagIndex` | Формула `(xOffset+1)<<2 \| (zOffset+1)<<1 \| ...` давала коллизии: биты соседних полей перекрывались, и разные границы могли делить один флаг. Сброс флага одной границы терял проверки другой. | Индекс собирается из непересекающихся битов: тип света (1 бит), направление (2 бита), направление оси (1 бит), сторона границы (1 бит). Все значения лежат в `FLAG_COUNT = 32`. | Исправлено |
+| 28 | `lighting/world/lighting/LightingEngine`, цикл затемнения | `curChunk` может быть `null`, если чанк выгружен после постановки позиции в очередь. | Такие позиции пропускаются. | Исправлено |
+| 29 | `lighting/world/lighting/LightingEngine.getCursorCachedLight` | Чтение света при `curChunk == null` давало NPE. | При `null` возвращается 0. | Исправлено |
+| 30 | `lighting/world/lighting/LightingEngine`, предупреждение о потоке | Предупреждение о доступе из чужого потока печаталось на каждом обращении (спам в логе). | Каждый поток предупреждается один раз (`WRONG_THREAD_WARNED`). | Исправлено |
+| 31 | `helpers/LetsEncryptHelper` | Поток `cacerts` не закрывался; при отсутствии PEM в jar `getResourceAsStream` возвращал `null`, и это приводило к ошибке. | Потоки в `try-with-resources`, при `null` в логе ошибка и trust store не меняется. | Исправлено |
+| 32 | `helpers/BuiltInResourcePack.getDomains` | `assetsDir.listFiles(...)` может вернуть `null` (ошибка ввода-вывода или каталог исчез), затем цикл падал с NPE. | При `null` возвращается уже собранный список. | Исправлено |
+| 33 | `mixins/common/core/MixinModCandidate` | `packageSet` мог остаться `null`, если путь не прошёл через конструктор-редирект; имя без точки давало исключение в `substring`. | Ленивая инициализация `packageSet`, пропуск имени без точки, `getContainedPackages` безопасен при `null`. | Исправлено |
+
+Примечание: в журнале пункты 27–33. Пункт 33 относится к пункту 22 (v14) как повторная проверка того же класса.
