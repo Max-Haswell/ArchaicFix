@@ -162,6 +162,8 @@ public enum Mixin implements IMixins {
             .setApplyIf(() -> ArchaicConfig.raiseMaxRenderDistance)
             .addExcludedMod(TargetedMod.OPTIFINE)
             .addExcludedMod(TargetedMod.FASTCRAFT)
+            // Angelica sets its own view-distance limit; when it is present, its limit is the only one applied.
+            .addExcludedMod(TargetedMod.ANGELICA)
             .addCommonMixins("renderdistance.MixinPlayerManager")
             .addClientMixins(
                     "renderdistance.MixinGameSettings",

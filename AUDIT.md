@@ -122,3 +122,13 @@
 | 24 | `@Redirect` на `provideChunk` в `originalLoadChunk`: наш редирект (приоритет 1000) занял место Angelica (999), её `sodium$populateChunkWithBiomes` пропущен | Редирект биомов вынесен в `MixinChunkProviderServerBiomes`, группа `CHUNK_BIOME_POPULATION` с `addExcludedMod(ANGELICA)`. Спавн-чанки и каскад остаются в `MixinChunkProviderServer` | Исправлено в v19 |
 
 Без Angelica поведение не меняется: наши миксины применяются как раньше.
+
+## Пересечения с Angelica по таргетам (v20)
+
+Сравнены таргеты миксинов ArchaicFix и Angelica (исходники Angelica из репозитория GTNewHorizons/Angelica).
+
+| # | Пересечение | Решение | Статус |
+|---|---|---|---|
+| 25 | Дальность прорисовки: Angelica ограничивает view distance значением 32 (`ModifyArgs` в `PlayerManager.func_152622_a`), наш `MAX_RENDER_DISTANCE` меняет константу 20 на `newMaxRenderDistance`. Итог зависел от порядка применения. | При наличии Angelica группа `MAX_RENDER_DISTANCE` отключается целиком (`MixinPlayerManager`, `MixinGameSettings`, `MixinRenderGlobal`). Дальность задаёт только Angelica. Без Angelica поведение не меняется. | Исправлено в v20 |
+
+Проверено и не признано дублем: `ChunkProviderClient.loadChunk` (наш миксин проверяет поток загрузки, Angelica отслеживает статусы чанков), `RenderItem.renderDroppedItem` и `Minecraft.runTick` (разные функции). Группы `ARCHAIC_CORE` и `OPTIMIZE_WORLD_UPDATE_LIGHT` в Angelica отключаются сами при ArchaicFix.
