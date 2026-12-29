@@ -65,6 +65,11 @@ public enum Mixin implements IMixins {
             .setPhase(Phase.EARLY)
             .setApplyIf(() -> ArchaicConfig.asyncCreativeSearch)
             .addClientMixins("core.MixinGuiContainerCreative")),
+    // Angelica reads the same grass field with its own setting; ours is only used without Angelica.
+    FANCY_GRASS(new ArchaicBuilder()
+            .setPhase(Phase.EARLY)
+            .addExcludedMod(TargetedMod.ANGELICA)
+            .addClientMixins("core.MixinMinecraftFancyGrass")),
     // Angelica overwrites the same method with its own hash function; ours is only used without Angelica.
     LONG_HASH_MAP(new ArchaicBuilder()
             .setPhase(Phase.EARLY)

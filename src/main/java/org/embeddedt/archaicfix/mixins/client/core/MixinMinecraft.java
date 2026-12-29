@@ -4,7 +4,6 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiScreen;
 import net.minecraft.client.gui.GuiScreenWorking;
 import net.minecraft.client.multiplayer.WorldClient;
-import net.minecraft.client.settings.GameSettings;
 import net.minecraft.server.integrated.IntegratedServer;
 import net.minecraft.util.Util;
 import org.lwjgl.opengl.Display;
@@ -16,7 +15,6 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 // run after https://github.com/GTNewHorizons/Angelica/blob/master/src/mixin/java/com/gtnewhorizons/angelica/mixins/early/sodium/MixinMinecraft.java
-// to allow the getFancyGrass mixin to fail silently
 @Mixin(value = Minecraft.class, priority = 999)
 public abstract class MixinMinecraft {
     @Shadow private IntegratedServer theIntegratedServer;
@@ -27,11 +25,6 @@ public abstract class MixinMinecraft {
 
     @Shadow private boolean fullscreen;
 
-    /** @reason Makes grass display as fancy regardless of the graphics setting. Matches the appearance of 1.8+ */
-    @Redirect(method = "runGameLoop", at = @At(value = "FIELD", target = "Lnet/minecraft/client/settings/GameSettings;fancyGraphics:Z"), expect = 0)
-    private boolean getFancyGrass(GameSettings gameSettings) {
-        return true;
-    }
     /** @reason Removes a call to {@link System#gc()} to make world loading as fast as possible */
     @Redirect(method = "loadWorld(Lnet/minecraft/client/multiplayer/WorldClient;Ljava/lang/String;)V", at = @At(value = "INVOKE", target = "Ljava/lang/System;gc()V"))
     private void onSystemGC() {}

@@ -132,3 +132,11 @@
 | 25 | Дальность прорисовки: Angelica ограничивает view distance значением 32 (`ModifyArgs` в `PlayerManager.func_152622_a`), наш `MAX_RENDER_DISTANCE` меняет константу 20 на `newMaxRenderDistance`. Итог зависел от порядка применения. | При наличии Angelica группа `MAX_RENDER_DISTANCE` отключается целиком (`MixinPlayerManager`, `MixinGameSettings`, `MixinRenderGlobal`). Дальность задаёт только Angelica. Без Angelica поведение не меняется. | Исправлено в v20 |
 
 Проверено и не признано дублем: `ChunkProviderClient.loadChunk` (наш миксин проверяет поток загрузки, Angelica отслеживает статусы чанков), `RenderItem.renderDroppedItem` и `Minecraft.runTick` (разные функции). Группы `ARCHAIC_CORE` и `OPTIMIZE_WORLD_UPDATE_LIGHT` в Angelica отключаются сами при ArchaicFix.
+
+## Пересечения по таргетам, второй проход (v21)
+
+| # | Пересечение | Решение | Статус |
+|---|---|---|---|
+| 26 | `MixinMinecraft.getFancyGrass`: наш `@Redirect` на поле `GameSettings.fancyGraphics` в `runGameLoop` всегда возвращает `true`. Angelica (`angelica$applyGrassQuality`, `@ModifyExpressionValue`) читает то же поле и подставляет значение из своего конфига. Конфликт в логе не появляется, но наш редирект дублирует её функцию. | Редирект вынесен в `MixinMinecraftFancyGrass`, группа `FANCY_GRASS` с `addExcludedMod(ANGELICA)`. Без Angelica поведение не меняется. | Исправлено в v21 |
+
+Проверено и не дубль: `runGameLoop` в `MixinMinecraft` (наши редиректы на `Display.isActive` и вызов GC) и остальные редиректы `runGameLoop` у Angelica бьют в другие инструкции (`glFlush`, `chunksUpdated`, `Thread.yield`, `Display.sync`).
