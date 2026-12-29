@@ -29,7 +29,6 @@ public enum Mixin implements IMixins {
                     "core.MixinChunkIOProvider",
                     "core.MixinSpawnerAnimals",
                     "core.MixinShapedOreRecipe",
-                    "core.MixinLongHashMap",
                     "core.MixinBlock",
                     "core.MixinBlock_Late",
                     "core.MixinEnchantmentHelper",
@@ -66,6 +65,16 @@ public enum Mixin implements IMixins {
             .setPhase(Phase.EARLY)
             .setApplyIf(() -> ArchaicConfig.asyncCreativeSearch)
             .addClientMixins("core.MixinGuiContainerCreative")),
+    // Angelica overwrites the same method with its own hash function; ours is only used without Angelica.
+    LONG_HASH_MAP(new ArchaicBuilder()
+            .setPhase(Phase.EARLY)
+            .addExcludedMod(TargetedMod.ANGELICA)
+            .addCommonMixins("core.MixinLongHashMap")),
+    // Angelica has the same populateChunkWithBiomes redirect; ours is only used without Angelica.
+    CHUNK_BIOME_POPULATION(new ArchaicBuilder()
+            .setPhase(Phase.EARLY)
+            .addExcludedMod(TargetedMod.ANGELICA)
+            .addCommonMixins("core.MixinChunkProviderServerBiomes")),
     SPLASH_SCREEN(new ArchaicBuilder()
             .setPhase(Phase.EARLY)
             .setApplyIf(() -> ArchaicConfig.modifySplashScreen)

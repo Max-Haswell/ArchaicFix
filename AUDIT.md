@@ -111,3 +111,14 @@
 - JSON-конфиги миксинов (`mixins.archaicfix*.json`) валидны; список миксинов формируется в `asm/Mixin.java`. Все 113 имён из `addCommonMixins`/`addClientMixins`/`addSidedMixins` указывают на существующие классы. Строки `archaicFix.disableMC129` и `archaicFix.disableFastReikaWorldHelper` — это имена системных свойств, а не классы.
 
 Код мода в этом проходе не менялся, поэтому новый релиз не выпускался. Последний релиз — v14.
+
+## Исправления по логу запуска (v19)
+
+Лог на старте показал два конфликта миксинов с Angelica. Оба — одинаковые функции в двух модах: Angelica применяла свою копию, а наша пропускалась (или наоборот, наша перехватывала редирект, и Angelica пропускалась). Исключаем нашу копию только при наличии Angelica.
+
+| # | Конфликт в логе | Решение | Статус |
+|---|---|---|---|
+| 23 | `MixinLongHashMap`: `func_76155_g` перезаписан Angelica, наш метод пропущен | Миксин вынесен в группу `LONG_HASH_MAP` с `addExcludedMod(ANGELICA)` | Исправлено в v19 |
+| 24 | `@Redirect` на `provideChunk` в `originalLoadChunk`: наш редирект (приоритет 1000) занял место Angelica (999), её `sodium$populateChunkWithBiomes` пропущен | Редирект биомов вынесен в `MixinChunkProviderServerBiomes`, группа `CHUNK_BIOME_POPULATION` с `addExcludedMod(ANGELICA)`. Спавн-чанки и каскад остаются в `MixinChunkProviderServer` | Исправлено в v19 |
+
+Без Angelica поведение не меняется: наши миксины применяются как раньше.
