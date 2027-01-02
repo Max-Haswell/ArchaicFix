@@ -1,6 +1,7 @@
 package zone.rong.loliasm.api;
 
 import com.google.common.base.Preconditions;
+import com.google.common.io.ByteStreams;
 import cpw.mods.fml.relauncher.ReflectionHelper;
 import net.minecraft.launchwrapper.Launch;
 import net.minecraft.launchwrapper.LaunchClassLoader;
@@ -57,11 +58,9 @@ public class LoliReflector {
 
     public static <CL extends ClassLoader> Class<?> defineClass(CL classLoader, Class<?> clazz) {
         String name = Type.getInternalName(clazz);
-        InputStream byteStream = clazz.getResourceAsStream('/' + name + ".class");
-        try {
-            byte[] classBytes = new byte[byteStream.available()];
-            final int bytesRead = byteStream.read(classBytes);
-            Preconditions.checkState(bytesRead == classBytes.length);
+        try (InputStream byteStream = clazz.getResourceAsStream('/' + name + ".class")) {
+            // available() is not guaranteed to report the full class size, so read the whole stream.
+            byte[] classBytes = ByteStreams.toByteArray(Preconditions.checkNotNull(byteStream, "class bytes not found"));
             return (Class<?>) classLoader$DefineClass.invokeExact(classLoader, name.replace('/', '.'), classBytes, 0, classBytes.length);
         } catch (Throwable e) {
             e.printStackTrace();

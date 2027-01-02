@@ -166,3 +166,10 @@
 | 36 | `config/ConfigurationManager`, `configs`/`configToClassMap` | Запись только в `registerConfig` на старте. Чтение при изменении конфигов в главном потоке. Гонки нет. |
 | 37 | `ArchaicFix.removeThaumcraftLeak`, пустой `catch (Exception ignored)` | Намеренно: проверка наличия класса Thaumcraft API. Исключение ожидаемо. |
 | 38 | `ca/fxco/memoryleakfix/MemoryLeakFix`, `printStackTrace` | Ошибки при очистке кеша миксинов выводятся в лог, дальше работа продолжается. Исправление не нужно. |
+
+## Девятый проход (v24)
+
+| # | Место | Проблема | Решение | Статус |
+|---|---|---|---|---|
+| 39 | `zone/rong/loliasm/api/LoliReflector.defineClass(loader, Class)` | `available()` не гарантирует полный размер класса, поток не закрывался, `null` из `getResourceAsStream` давал NPE. Метод сейчас не вызывается (вызов закомментирован), поэтому в игре не проявляется. | Полное чтение через `ByteStreams.toByteArray`, поток в `try-with-resources`, `null` отлавливается понятным сообщением. | Исправлено в v24 |
+| 40 | `helpers/DragonAPIHelper.isVersionInInclusiveRange` | Проверка `null` для ресурса и обработка ошибок разбора есть. | Исправление не нужно. | Проверено |
