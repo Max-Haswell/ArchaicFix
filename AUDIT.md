@@ -173,3 +173,13 @@
 |---|---|---|---|---|
 | 39 | `zone/rong/loliasm/api/LoliReflector.defineClass(loader, Class)` | `available()` не гарантирует полный размер класса, поток не закрывался, `null` из `getResourceAsStream` давал NPE. Метод сейчас не вызывается (вызов закомментирован), поэтому в игре не проявляется. | Полное чтение через `ByteStreams.toByteArray`, поток в `try-with-resources`, `null` отлавливается понятным сообщением. | Исправлено в v24 |
 | 40 | `helpers/DragonAPIHelper.isVersionInInclusiveRange` | Проверка `null` для ресурса и обработка ошибок разбора есть. | Исправление не нужно. | Проверено |
+
+## Десятый проход (v25): группа Matter Overdrive
+
+| # | Место | Проблема | Решение | Статус |
+|---|---|---|---|---|
+| 41 | `asm/TargetedMod.MATTER_OVERDRIVE("mo")` | Modid Matter Overdrive (1.7.10, Legacy Edition, исходники на GitHub) — `matteroverdrive`. Из-за неверного modid группа `MATTER_OVERDRIVE` (`addRequiredMod`) никогда не применяется. Поэтому исправления `mo` из пунктов 6 и 20 в игре не действовали. | Не исправлено: modid `matteroverdrive` включит группу, а её миксины написаны под другую версию мода (см. 42–43). Решение нужно принять вместе с версией Matter Overdrive, которую использует пользователь. | Открыто |
+| 42 | `mixins/common/mo/MixinMatterRegistrationHandler` | `@Shadow registryPath` и `@Overwrite runCalculationThread()` (без аргументов). В исходнике Legacy Edition такого поля и метода нет (есть `runCalculationThread(World)`). Включение группы с правильным modid приведёт к ошибке загрузки миксинов. | Нужна версия Matter Overdrive, под которую писались миксины, либо переписать под текущий API. | Открыто |
+| 43 | `mixins/common/mo/MixinMatterRegistry.skipCalcIfExists` | Сигнатура обработчика `(String path, ...)`, а целевой метод `needsCalculation(File file)`. Несовпадение типов даёт ошибку инъекции. | Привести тип параметра к `File` (`file.exists()`). Исправление имеет смысл вместе с 42. | Открыто |
+
+Поправка к пунктам 6 и 20: их исправления были написаны, но в игре с текущим modid не применялись.
